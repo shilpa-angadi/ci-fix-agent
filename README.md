@@ -1,8 +1,24 @@
 # ci-fix-agent
 
+[![CI](https://github.com/shilpa-angadi/ci-fix-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/ci-fix-agent/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** classifier that reads a failing CI log, names the **failure category**, and suggests a
 fix. No model, no API — ordered regex rules over the log text — measured by **classification accuracy**
 on labelled logs, with the misses written down.
+
+## Demo
+
+<img src="assets/demo.svg" alt="ci-fix-agent demo" width="720">
+
+```console
+$ uv run cifix diagnose --case pytest-assert
+category:   test_failure
+suggestion: A test assertion failed. Inspect the failing test and fix the code or the expectation.
+evidence:   assert add(2, 2) == 5
+```
+
+A CI log classified to a root cause, with the evidence line that decided it.
+
 
 ## Categories
 
